@@ -1,0 +1,2317 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Create with Blender, right inside Unreal Engine.">
+      
+      
+        <meta name="author" content="marynate">
+      
+      
+        <link rel="canonical" href="https://marynate.github.io/emberu/quick-start/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../guides/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.5">
+    
+    
+      
+        <title>Quick Start - Emberu</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Public+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Public Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#emberu-quick-start" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Emberu" class="md-header__button md-logo" aria-label="Emberu" data-md-component="logo">
+      
+  <img src="../assets/images/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Emberu
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Quick Start
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m3.55 19.09 1.41 1.41 1.8-1.79-1.42-1.42M12 6c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6c0-3.32-2.69-6-6-6m8 7h3v-2h-3m-2.76 7.71 1.8 1.79 1.41-1.41-1.79-1.8M20.45 5l-1.41-1.4-1.8 1.79 1.42 1.42M13 1h-2v3h2M6.76 5.39 4.96 3.6 3.55 5l1.79 1.81zM1 13h3v-2H1m12 9h-2v3h2"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Quick Start
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../guides/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../tutorials/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Tutorials
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../samples/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Samples
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../changelog/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Emberu" class="md-nav__button md-logo" aria-label="Emberu" data-md-component="logo">
+      
+  <img src="../assets/images/logo.svg" alt="logo">
+
+    </a>
+    Emberu
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-install-and-enable-emberu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Install and enable Emberu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-open-emberu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Open Emberu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-choose-how-to-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Choose how to start
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Choose how to start">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-a-new-blender-static-mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a new Blender Static Mesh
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#convert-an-existing-static-mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Convert an existing Static Mesh
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-place-the-mesh-in-your-level" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Place the mesh in your level
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-make-your-first-edit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Make your first edit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assign-unreal-materials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Assign an Unreal Material
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-apply-and-save-your-mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Apply and save your mesh
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-close-and-reopen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Close and reopen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next steps
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../guides/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workspace-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workspace Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../live-preview-and-view-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Live Preview and View Sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Emberu Essentials
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Emberu Essentials
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../converting-existing-static-meshes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Convert an Existing Static Mesh
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../assigning-unreal-materials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assign Unreal Materials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../creating-collision-and-sockets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create Collision and Sockets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../controlling-unreal-output/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Control Unreal Output
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../authoring-manual-lods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Author Manual LODs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../using-blender-add-ons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use Blender Add-ons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../save-apply-recovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Save, Apply and Recovery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../blender-profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blender Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../tutorials/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorials
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/learning-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Emberu Essentials
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Emberu Essentials
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/00-your-first-static-mesh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    00 — Your First Static Mesh
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unreal Integration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Unreal Integration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/05-using-unreal-assets-in-geometry-nodes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05 — Unreal Assets in Geometry Nodes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/09-roadside-guardrail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    09 — Roadside Guardrail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modeling Workflows
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modeling Workflows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/01-modular-window/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 — Modular Window
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/02-procedural-fence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02 — Procedural Fence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/03-procedural-facade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03 — Procedural Facade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/04-mechanical-pipe-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04 — Mechanical Pipe Run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/06-hard-surface-modeling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 — Hard Surface Modeling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/07-ventilation-grille/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    07 — Ventilation Grille
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/08-equipment-shroud/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    08 — Equipment Shroud
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/10-industrial-drafting-chair/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10 — Industrial Drafting Chair
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../samples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Samples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../product-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Product Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../supported-assets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supported Assets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-install-and-enable-emberu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Install and enable Emberu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-open-emberu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Open Emberu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-choose-how-to-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Choose how to start
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Choose how to start">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-a-new-blender-static-mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a new Blender Static Mesh
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#convert-an-existing-static-mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Convert an existing Static Mesh
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-place-the-mesh-in-your-level" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Place the mesh in your level
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-make-your-first-edit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Make your first edit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assign-unreal-materials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Assign an Unreal Material
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-apply-and-save-your-mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Apply and save your mesh
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-close-and-reopen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Close and reopen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next steps
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="emberu-quick-start">Emberu — Quick Start<a class="headerlink" href="#emberu-quick-start" title="Permanent link">&para;</a></h1>
+<p><a id="emberu-10-quick-start"></a></p>
+<p>Create a Static Mesh in Blender without leaving Unreal Engine. In this guide, you'll edit a mesh, see your changes in the level, assign an Unreal Material, and save the asset so you can keep editing later.</p>
+<p>A <strong>Blender Static Mesh</strong> is a regular Unreal Static Mesh with an editable Blender document (its <strong>Blender Source</strong>) stored inside the asset.</p>
+<h2 id="1-install-and-enable-emberu">1. Install and enable Emberu<a class="headerlink" href="#1-install-and-enable-emberu" title="Permanent link">&para;</a></h2>
+<ol>
+<li>In Unreal Editor, choose <strong>Edit &gt; Plugins</strong> and search for <strong>Emberu</strong>.</li>
+<li>Enable the plugin and restart Unreal if prompted.</li>
+<li>Open a project and level where you can create and edit assets.</li>
+</ol>
+<p>Emberu runs on Windows and requires a compatible Blender installation. Check your plugin package for supported Unreal Engine versions.</p>
+<p><a id="1-open-a-mesh"></a></p>
+<h2 id="2-open-emberu">2. Open Emberu<a class="headerlink" href="#2-open-emberu" title="Permanent link">&para;</a></h2>
+<p>Choose <strong>Tools &gt; Nate's Tools &gt; Emberu</strong>.</p>
+<p><img alt="Emberu in the Nate's Tools section of Unreal's Tools menu" src="../images/reference/quick-start-tools-menu.png" /></p>
+<p>Emberu opens its Welcome Screen. Blender starts when you need it.</p>
+<p>If your package includes Blender, you're ready to go. If Emberu asks you to set up Blender:</p>
+<ol>
+<li>Click <strong>Download Blender...</strong> when available to obtain the compatible Runtime ZIP for Emberu.</li>
+<li>Click <strong>Install from ZIP...</strong>, choose the downloaded ZIP, and follow the installation prompts.</li>
+<li>Once installation is complete, return to the Welcome Screen.</li>
+</ol>
+<p><img alt="Blender Setup panel with Install from ZIP, Preferences and Retry" src="../images/reference/quick-start-runtime-setup.png" /></p>
+<p>Use the Blender distribution provided for Emberu, not an ordinary Blender installer. If you already have a compatible Runtime, you can select its location in <a href="../blender-profiles/">Blender Settings</a>.</p>
+<p><a id="1-create-your-first-blender-static-mesh"></a>
+<a id="create-or-convert"></a></p>
+<h2 id="3-choose-how-to-start">3. Choose how to start<a class="headerlink" href="#3-choose-how-to-start" title="Permanent link">&para;</a></h2>
+<p>Choose one of these two ways to start editing.</p>
+<p><img alt="The four Start actions on the Emberu Welcome Screen, including New and Convert to Blender Static Mesh" src="../images/reference/quick-start-welcome-actions.png" /></p>
+<p><a id="start-from-scratch-recommended"></a></p>
+<h3 id="create-a-new-blender-static-mesh">Create a new Blender Static Mesh<a class="headerlink" href="#create-a-new-blender-static-mesh" title="Permanent link">&para;</a></h3>
+<ol>
+<li>On the Welcome Screen, click <strong>New Blender Static Mesh...</strong>.</li>
+<li>
+<p>In the <strong>Create Blender Static Mesh</strong> dialog, choose a folder inside your project's Content folder. Replace the suggested name with <code>SM_FirstMesh</code> and click <strong>Save</strong>.</p>
+<p><img alt="Name field in the Create Blender Static Mesh dialog, with the suggested name selected" src="../images/reference/quick-start-create-name.png" />
+3. Confirm creation and wait for Blender to open. The default starting mesh is a Cube. If you've changed the Starting Mesh preference, the same editing steps work on another render mesh.</p>
+</li>
+</ol>
+<p>You can also create the asset from the Content Browser: choose <strong>Add &gt; Emberu &gt; Blender Static Mesh</strong>, name it, then double-click the new asset.</p>
+<p><img alt="Blender Static Mesh in the Emberu section of the Content Browser Add menu" src="../images/reference/quick-start-create-menu.png" /></p>
+<p><a id="or-convert-an-existing-static-mesh"></a></p>
+<h3 id="convert-an-existing-static-mesh">Convert an existing Static Mesh<a class="headerlink" href="#convert-an-existing-static-mesh" title="Permanent link">&para;</a></h3>
+<p>Use this route if you already have a Static Mesh you want to edit in Blender.</p>
+<ol>
+<li>In the Content Browser, copy an editable Static Mesh into a project folder for this exercise. Select the copy.</li>
+<li>Right-click it and choose <strong>Emberu &gt; Convert to Blender Static Mesh...</strong>.</li>
+<li>Read the conversion and recovery information, confirm if you agree, and wait for the mesh to open in Emberu.</li>
+</ol>
+<p>You can also start from <strong>Convert to Blender Static Mesh...</strong> on the Welcome Screen and select the asset there.</p>
+<p>Conversion adds editable Blender Source to the selected asset. Its Unreal mesh stays unchanged until Apply. Not every Static Mesh can be converted; if Emberu refuses the conversion, read the reason or choose another mesh. See <a href="../converting-existing-static-meshes/">Convert an existing Unreal Static Mesh</a> for the full workflow, recovery precautions and first Apply checks.</p>
+<p><a id="get-to-know-the-emberu-editor"></a>
+<a id="get-your-bearings-in-the-emberu-editor"></a></p>
+<h2 id="4-place-the-mesh-in-your-level">4. Place the mesh in your level<a class="headerlink" href="#4-place-the-mesh-in-your-level" title="Permanent link">&para;</a></h2>
+<ol>
+<li>With a Level Editor viewport open, choose <strong>Place to Level</strong> in Emberu's toolbar or More menu. Emberu places and selects an instance of the mesh.</li>
+<li>Alternatively, use <strong>Find in Content Browser</strong> to locate the asset, drag it into the level, and select the placed actor.</li>
+<li>Arrange the Emberu tab next to the Unreal Level Editor viewport so you can see both while you work. Drag the Emberu tab to dock it if you prefer.</li>
+</ol>
+<p><img alt="Unreal Level Editor viewport beside Emberu's embedded Blender editor" src="../tutorials/images/00-first-mesh/ue-emberu-before.png" /></p>
+<p><em>Example of a side-by-side workspace. Model in Blender; inspect the result in Unreal.</em></p>
+<p>See <a href="../workspace-overview/">Workspace Overview</a> if you need help finding the toolbar, Blender sidebar or asset commands.</p>
+<p><a id="2-edit-in-blender"></a>
+<a id="2-model-in-blender-and-preview-in-unreal"></a></p>
+<h2 id="5-make-your-first-edit">5. Make your first edit<a class="headerlink" href="#5-make-your-first-edit" title="Permanent link">&para;</a></h2>
+<p><a id="inspect-live-preview"></a>
+<a id="check-your-work-with-live-preview"></a></p>
+<ol>
+<li>In Emberu's toolbar, turn on <strong>Live Preview</strong>.</li>
+<li>Move the mouse into Blender's viewport. In Object Mode, select the Cube or a render mesh from your converted asset.</li>
+<li>Press <code>Tab</code> to enter Edit Mode and <code>A</code> to select all its vertices.</li>
+<li>Press <code>S</code>, then <code>X</code>, type <code>1.5</code> and press Enter. The mesh becomes wider along its X axis. These shortcuts assume Blender's standard keymap.</li>
+<li>Press <code>Tab</code> to return to Object Mode.</li>
+</ol>
+<p>Look at the placed actor in Unreal. Live Preview shows the geometry change without updating the committed Static Mesh.</p>
+<p>You can also enable <strong>View Sync</strong> in Emberu's toolbar and orbit in Blender to inspect the asset from a matching view in Unreal. The direction menu next to View Sync lets you choose which editor follows the other.</p>
+<p><img alt="Live Preview of a modeled tray in the Unreal viewport beside the editable geometry in Blender" src="../tutorials/images/00-first-mesh/ue-emberu-after.png" /></p>
+<p><em>Example of the same workflow after further modeling. Live Preview changes the displayed mesh; View Sync changes the view.</em></p>
+<p>See <a href="../live-preview-and-view-sync/">Live Preview and View Sync</a> for direction controls, instance selection, one-time matching and troubleshooting.</p>
+<p>For this simple mesh, keep the render geometry you want to export visible in Blender. Objects in a <code>NoExport</code> Collection are excluded from direct output. Collision and Socket helpers and explicit LOD Collections have separate visibility rules; see <a href="../controlling-unreal-output/">Controlling what gets exported</a>.</p>
+<h2 id="assign-unreal-materials">6. Assign an Unreal Material<a class="headerlink" href="#assign-unreal-materials" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Select your mesh in Blender's Object Mode.</li>
+<li>With the mouse over the Blender viewport, press <code>N</code> to open the sidebar. Choose the <strong>Emberu</strong> tab and expand <strong>Materials</strong>.</li>
+<li>Click <strong>Browse to Assign...</strong> and select an existing Unreal Material or Material Instance in the picker.</li>
+<li>Confirm your choice and inspect the material on the actor in Unreal. If you don't have a suitable material, create one from <strong>Add &gt; Material</strong> in the Unreal Content Browser, then select it with <strong>Browse to Assign...</strong>.</li>
+</ol>
+<p>Emberu uses the Unreal Material directly. It doesn't convert Blender shader graphs into Unreal shaders. To assign a material to only part of a mesh, select the faces in Edit Mode before using the same command.</p>
+<p>See <a href="../assigning-unreal-materials/">Assigning Unreal Materials</a> for reusing slots, finding a linked asset in the Content Browser, and linking existing Blender Materials without changing their face assignments.</p>
+<p><a id="3-apply-vs-save"></a>
+<a id="3-apply-and-save"></a></p>
+<h2 id="7-apply-and-save-your-mesh">7. Apply and save your mesh<a class="headerlink" href="#7-apply-and-save-your-mesh" title="Permanent link">&para;</a></h2>
+<p>The three controls serve different purposes:</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Live Preview</strong></td>
+<td>Temporarily shows geometry and material changes in the level. Does not save or update the committed asset.</td>
+</tr>
+<tr>
+<td><strong>Apply</strong></td>
+<td>Updates the Unreal Static Mesh but does not save its package to disk.</td>
+</tr>
+<tr>
+<td><strong>Save</strong></td>
+<td>Applies your edits and saves the mesh and its Blender Source to disk by default.</td>
+</tr>
+</tbody>
+</table>
+<p>For this exercise, use Save with Apply on Save enabled. There's no need to click Apply separately. To update the committed mesh without saving to disk, click <strong>Apply</strong> instead.</p>
+<ol>
+<li>Open the menu next to <strong>Save</strong> and check that <strong>Apply on Save</strong> is enabled (the default).</li>
+<li>Click <strong>Save</strong>. Wait for the operation to finish, and check that no Apply or Save error is reported.</li>
+<li>Turn off Live Preview. Your updated mesh should remain visible in Unreal.</li>
+</ol>
+<p><img alt="Emberu toolbar showing the applied state" src="../images/reference/saved-toolbar.png" /></p>
+<p>If you want to save modeling progress without updating the Unreal mesh, turn <strong>Apply on Save</strong> off before saving. Unreal's <strong>Save All</strong> does not run a new Apply. See <a href="../save-apply-recovery/">Save, Apply and Recovery</a> for the details.</p>
+<p><a id="4-close-and-reopen"></a>
+<a id="4-close-and-reopen-with-confidence"></a></p>
+<h2 id="8-close-and-reopen">8. Close and reopen<a class="headerlink" href="#8-close-and-reopen" title="Permanent link">&para;</a></h2>
+<ol>
+<li>After saving, right-click the current asset name in Emberu and choose <strong>Close</strong>. If you're asked about unsaved changes, save them or cancel the close rather than discarding work you want to keep.</li>
+<li>Double-click the same Blender Static Mesh in the Content Browser, choose <strong>Open in Emberu</strong> from its context menu, or choose <strong>Open in Emberu...</strong> from the Welcome Screen. The top-left Emberu badge indicates the asset's status; it is not a button.</li>
+<li>Select the mesh in Blender and press <code>Tab</code> to check that the geometry is still editable. Your material assignment and changes should be intact.</li>
+</ol>
+<p>That's the basic Emberu workflow: edit in Blender, preview in Unreal, save, and continue editing whenever you need to. Your Blender Source stays with the Unreal asset.</p>
+<p><a id="if-something-goes-wrong"></a></p>
+<h2 id="quick-troubleshooting">Quick troubleshooting<a class="headerlink" href="#quick-troubleshooting" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Blender isn't ready:</strong> Check <a href="../blender-profiles/">Blender Settings</a> for Runtime setup.</li>
+<li><strong>No change in the level:</strong> Make sure you've placed an instance of the mesh you're editing, Live Preview is enabled, and your render objects are visible.</li>
+<li><strong>Apply or Save failed:</strong> Read the message. Keep Blender open to protect unsaved work, and see <a href="../save-apply-recovery/">Save, Apply and Recovery</a> before retrying or closing.</li>
+<li><strong>The wrong material appears:</strong> Check the Unreal Material binding and face assignments. Unbound faces may use the Default Material. See <a href="../assigning-unreal-materials/">Materials</a>.</li>
+</ul>
+<h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
+<p><strong>Add Collision and Sockets.</strong> Follow <a href="../creating-collision-and-sockets/">Creating Collision and Sockets</a> to create native collision shapes and attachment points for your mesh.</p>
+<p><strong>Author manual LODs.</strong> Follow <a href="../authoring-manual-lods/">Authoring manual LODs</a> to build and inspect your own levels of detail.</p>
+<p><strong>Use your favorite Blender add-ons.</strong> See <a href="../using-blender-add-ons/">Using your favorite Blender add-ons</a> to install compatible tools and keep your existing Blender settings separate or shared.</p>
+<p><a id="try-the-included-samples"></a>
+<a id="explore-the-included-samples"></a></p>
+<p><strong>Try the samples.</strong> If your installation includes samples, enable <strong>Show Plugin Content</strong> in the Content Browser and browse Emberu's <code>Samples/BlenderStaticMeshes</code> folder. Copy a sample into your project before editing it.</p>
+<p><a id="working-with-geometry-nodes-and-procedural-curves"></a></p>
+<p><strong>Model with modifiers and Geometry Nodes.</strong> Follow the <a href="../tutorials/00-your-first-static-mesh/">first mesh tutorial</a> or <a href="../tutorials/02-procedural-fence/">procedural fence tutorial</a> to explore non-destructive modeling. Apply leaves your Blender modifiers and node graphs editable.</p>
+<p><a id="import-a-static-mesh-from-unreal"></a>
+<a id="bring-an-unreal-static-mesh-into-blender-unreal-input"></a></p>
+<p><strong>Use assets from Unreal.</strong> <a href="../supported-assets/#static-mesh-snapshot">Unreal Input</a> brings an independent, editable copy of a Static Mesh into your current Blender document, without converting or modifying the original asset.</p>
+<p><a id="5-export-or-leave-emberu"></a>
+<a id="5-export-a-blend-or-leave-emberu"></a></p>
+<p><strong>Export or detach.</strong> <a href="../save-apply-recovery/#export-and-remove-are-different-operations">Save, Apply and Recovery</a> explains how to export a separate <code>.blend</code> file or permanently detach Blender Source from a mesh. Detach is not a way to discard unsaved edits.</p>
+<p>Explore <a href="../tutorials/">all tutorials</a>, <a href="../supported-assets/">Supported Assets</a>, and <a href="../blender-profiles/">Blender Settings</a> for more.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href=".." class="md-footer__link md-footer__link--prev" aria-label="Previous: Home">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Home
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../guides/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Overview
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+<div class="md-copyright">Copyright &copy; 2026 marynate</div>
+
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "navigation.tracking", "search.highlight", "search.suggest", "content.code.copy", "content.tooltips"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../javascripts/studio.js"></script>
+      
+    
+  </body>
+</html>
