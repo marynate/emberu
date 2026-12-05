@@ -1914,7 +1914,7 @@
 <p><a id="roadside-guardrail-with-unreal-landscape-and-spline"></a></p>
 <p><em>Intermediate · Live Array, Curve, and Follow Path · Unreal Spline Snapshot · No Geometry Nodes required</em></p>
 <p><strong>Build the guardrail in Blender; lay out its path right on your Unreal terrain.</strong> A Blender curve is great when designing a standalone prop, but when a guardrail needs to hug real hills and bends in your level, tracing an Unreal Spline on your Landscape is much faster. In this tutorial, you'll drive the <strong>same editable guardrail</strong> from both.</p>
-<p>The starting Blender route is roughly <strong>20 m</strong> long with a gentle curve. The Unreal Landscape route winds across terrain with a <strong>7.5 m vertical climb</strong> and roughly <strong>10 m of lateral sweep</strong>. <em>(Remember: Unreal Spline import is a one-time centerline snapshot—not a live link and not a Landscape importer.)</em></p>
+<p>The starting Blender route is roughly <strong>20 m</strong> long with a gentle curve. The illustrated Unreal Spline winds across hills and bends. <em>(Remember: Unreal Spline import is a one-time centerline snapshot—not a live link and not a Landscape importer.)</em></p>
 <p><img alt="Finished W-beam guardrail following an Unreal Landscape in the Level Editor" src="../images/09-roadside-guardrail/ue-final.png" /></p>
 <p><a id="1-open-the-editable-blender-guardrail"></a>
 <a id="open-the-editable-blender-guardrail"></a></p>
@@ -1933,19 +1933,12 @@
 <p><a id="2-create-a-real-landscape"></a>
 <a id="create-a-real-landscape"></a></p>
 <h2 id="2-set-up-the-unreal-landscape">2. Set up the Unreal Landscape<a class="headerlink" href="#2-set-up-the-unreal-landscape" title="Permanent link">&para;</a></h2>
-<p>In the Unreal Level Editor, create a real <strong>Landscape</strong> (not a Static Mesh stand-in). To match the study scene exactly, import the included 16-bit raw heightmap:</p>
-<p><code>Content/Samples/Landscape/MountainGrade_127.r16</code></p>
-<p>Use these Landscape settings:
-- <strong>Resolution:</strong> <code>127 × 127</code> height samples
-- <strong>Components / Subsections:</strong> <code>1</code> component, <code>2</code> subsections per axis, <code>63</code> quads per subsection
-- <strong>Scale:</strong> <code>X = 25</code>, <code>Y = 25</code>, <code>Z = 100</code>
-- <strong>Location:</strong> <code>(-1300, -550, 0)</code> cm</p>
-<p>The companion reference file <code>Content/Samples/Landscape/MountainRoute.json</code> lists the world-space positions of <strong>17 Spline control points</strong> sampled from that terrain height plus 8 cm. You can also sculpt your own hills and trace them by eye with a Spline. Keep the terrain uncluttered—a clear climb, dip, and second rise make the test easy to read. <em>(The heightmap stays strictly in Unreal and never enters the Blender Source.)</em></p>
+<p>Use an existing <strong>Landscape</strong>, or create a small one in the Unreal Level Editor. Sculpt a few hills and slopes so the guardrail has a varied route to follow. Any terrain works; you do not need to reproduce the example shown here.</p>
 <p><a id="3-draw-and-select-a-terrain-aligned-ue-spline"></a>
 <a id="draw-and-select-a-terrain-aligned-ue-spline"></a></p>
 <h2 id="3-draw-and-import-an-unreal-spline-snapshot">3. Draw and import an Unreal Spline Snapshot<a class="headerlink" href="#3-draw-and-import-an-unreal-spline-snapshot" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Create a Blueprint Actor with a <strong>Spline Component</strong>, place it in your level, and shape a winding path along the road edge—varying both horizontal sweep and Z elevation to follow the terrain. <em>(Using the 17 points from <code>MountainRoute.json</code> reproduces the S-shaped terrain run shown here.)</em></li>
+<li>Create a Blueprint Actor with a <strong>Spline Component</strong>, place it in your level, and shape a winding path along the road edge—varying both horizontal sweep and Z elevation to follow the terrain.</li>
 <li>Make sure one placed instance of <code>SM_RoadsideGuardrail</code> is in the level so Emberu knows which Static Mesh coordinate space to use.</li>
 <li>Select the <strong>Spline Actor</strong> in the Unreal Level Editor, then in Blender open the <strong>Emberu</strong> sidebar (<code>N</code>) and choose <strong>Unreal Input → Import Selected Spline</strong>.</li>
 </ol>
@@ -1959,20 +1952,16 @@
 </ol>
 <p>Swapping that <strong>one shared Curve datablock</strong> updates the entire guardrail—no rebuilding the rail or rewiring any of the 13 post constraints, because everything already points to <strong>Route | Active</strong>.</p>
 <ol>
-<li>For the reference terrain route, select <strong>W-beam modules | Array + Curve</strong> and update its <strong>Array</strong> modifier:</li>
-<li><strong>Count:</strong> <code>9</code> modules</li>
-<li><strong>Constant Offset X:</strong> approximately <strong><code>3.887 m</code></strong></li>
-<li><strong>Curve Modifier:</strong> stays bound to <strong>Route | Active</strong></li>
+<li>Select <strong>W-beam modules | Array + Curve</strong>. Adjust the Array <strong>Count</strong> and <strong>Constant Offset X</strong> to fit your imported curve, checking the overlap of the rail panels and both ends in the viewport. Keep the Curve modifier bound to <strong>Route | Active</strong>. Notice how the Array repeats physical panels that bend smoothly along the Curve modifier, while the 13 posts follow the path rigidly without distorting their own geometry.</li>
 </ol>
-<p>This fits overlapping <code>4.08 m</code> rail panels cleanly along the imported curve length. <em>(If you drew a custom path, adjust Count and Constant Offset X to match your curve length and check both ends in the viewport.)</em> Notice how the Array repeats physical panels that bend smoothly along the Curve modifier, while the 13 posts follow the path rigidly without distorting their own geometry.</p>
 <p><img alt="After: Live Preview showing the guardrail following the Unreal Landscape on the left and the imported Spline curve in Emberu on the right" src="../images/09-roadside-guardrail/ue-emberu-after.png" /></p>
 <p>Check both the horizontal sweep and vertical grade: the rail hugs the road while every post stays upright. <em>(Posts are distributed by normalized path fractions, so this example does not enforce uniform real-world post spacing.)</em></p>
 <p><a id="preview-apply-and-save"></a></p>
 <h2 id="5-preview-apply-and-save">5. Preview, Apply, and Save<a class="headerlink" href="#5-preview-apply-and-save" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Turn on <strong>Live Preview</strong> and check the barrier for gaps, clipping, or short ends. In the reference route, the updated mesh evaluates to <strong>7,976 triangles</strong> while the previously committed Static Mesh stays unchanged.</li>
+<li>Turn on <strong>Live Preview</strong> and check the barrier for gaps, clipping, or short ends. The previously committed Static Mesh stays unchanged until Apply.</li>
 <li>Click <strong>Apply</strong> to update the Unreal Static Mesh, then <strong>Save</strong> to store your editable Blender Source and save the Unreal package. <em>(</em><em>Apply on Save</em><em> is on by default; turn it off in the Emberu toolbar's Save menu to save only the Blender Source.)</em></li>
-<li>Close Emberu and reopen <code>SM_RoadsideGuardrail</code>. Verify that <strong>Route | Active</strong> still uses your imported curve, <strong>Blender Roadside Route</strong> is still available as a backup, all 9 rail modules and 13 posts remain editable, and the Unreal mesh keeps its terrain-fitted shape even if you remove the Spline Actor from the level.</li>
+<li>Close Emberu and reopen <code>SM_RoadsideGuardrail</code>. Verify that <strong>Route | Active</strong> still uses your imported curve, <strong>Blender Roadside Route</strong> is still available as a backup, the rail modules and posts remain editable, and the Unreal mesh keeps its terrain-fitted shape even if you remove the Spline Actor from the level.</li>
 </ol>
 <p><em>Scope note:</em> Emberu imports <strong>only the selected Spline</strong>, not the Unreal Landscape. It does not auto-trace terrain, continuously sync spline edits, or generate certified highway safety hardware—this is an environment art workflow.</p>
 <p><a href="../08-equipment-shroud/">← Previous: Formed Equipment Shroud</a> · <a href="../10-industrial-drafting-chair/">Next: Industrial Drafting Chair →</a> · <a href="../">All tutorials</a></p>
