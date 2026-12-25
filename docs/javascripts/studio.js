@@ -8,6 +8,16 @@
     const target=lightbox.querySelector('img');target.src=img.currentSrc||img.src;target.alt=img.alt;lightbox.querySelector('p').textContent=img.alt;lightbox.showModal();
   }
   function init(){
+    document.querySelectorAll('.emberu-home:not([data-enhanced])').forEach(home=>{
+      home.dataset.enhanced='true';
+      const watch=home.querySelector('.emberu-watch'),dialog=home.querySelector('.emberu-trailer');
+      if(!watch||!dialog||typeof dialog.showModal!=='function')return;
+      const video=dialog.querySelector('video'),close=dialog.querySelector('.emberu-trailer-close');
+      watch.addEventListener('click',e=>{e.preventDefault();dialog.showModal();close.focus();});
+      close.addEventListener('click',()=>dialog.close());
+      dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
+      dialog.addEventListener('close',()=>{video.pause();watch.focus();});
+    });
     document.querySelectorAll('.studio-stage:not([data-enhanced])').forEach(stage=>{
       stage.dataset.enhanced='true';
       const frames=[...stage.querySelectorAll('.studio-frame')];if(frames.length!==2)return;

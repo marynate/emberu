@@ -746,6 +746,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#import-blender-materials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Import Blender materials
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#assign-a-material-to-an-object-or-selected-faces" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1822,6 +1833,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#import-blender-materials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Import Blender materials
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#assign-a-material-to-an-object-or-selected-faces" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1885,6 +1907,15 @@
 <h1 id="assigning-unreal-materials">Assigning Unreal Materials<a class="headerlink" href="#assigning-unreal-materials" title="Permanent link">&para;</a></h1>
 <p><a id="materials"></a></p>
 <p>Use Unreal Materials and Material Instances directly on your Blender Static Mesh. You do not need to recreate their shaders in Blender. Material thumbnails help identify the Unreal assets; Live Preview in the Unreal viewport shows the actual rendered result.</p>
+<h2 id="import-blender-materials">Import Blender materials<a class="headerlink" href="#import-blender-materials" title="Permanent link">&para;</a></h2>
+<p><strong>Import Blender Materials</strong> is enabled by default in Emberu Preferences under <strong>General &gt; Materials</strong>. When you Apply a Blender Static Mesh, Emberu can create ordinary Unreal Materials and Textures for used Blender materials that have never been explicitly bound to Unreal. Save with <strong>Apply on Save</strong> enabled to persist the result. Live Preview and source-only Save do not create these assets.</p>
+<ul>
+<li>Existing valid Unreal material links are preserved. Subsequent Apply operations reuse those links rather than rebuilding the Unreal shaders or overwriting your Material Editor changes. Explicit Default/Unlink choices and broken links are not automatically replaced.</li>
+<li>Compatible image textures and common Principled BSDF inputs can be converted, including Base Color, Metallic, Roughness, Normal, Emission and supported opacity and specular settings. Common UV mapping and some simple math and mixing expressions are supported.</li>
+<li>This is not a general Blender shader translator. A surface built from multiple shaders (for example, a foliage material mixing Principled BSDF and Translucent BSDF) is not automatically converted. Emberu preserves its existing fallback and reports a material import warning; the Blender Source and geometry can still be saved. Complex procedural graphs, custom shaders, unsupported inputs and missing external images may be approximated or omitted. Keep external images accessible or pack them in Blender before importing. Inspect the generated material in Unreal under your intended lighting.</li>
+<li>Check the status details and Unreal Output Log for named material or texture warnings. A useful partial material may be created with fallback values; a material that cannot be converted can use the configured <strong>Default Material</strong> instead.</li>
+</ul>
+<p>Disable <strong>Import Blender Materials</strong> if you prefer to assign all Unreal materials yourself. You can also link a suitable Unreal Material or Material Instance before Apply to bypass automatic conversion for that Blender material.</p>
 <p><a id="assign-material-to-selection"></a></p>
 <h2 id="assign-a-material-to-an-object-or-selected-faces">Assign a material to an object or selected faces<a class="headerlink" href="#assign-a-material-to-an-object-or-selected-faces" title="Permanent link">&para;</a></h2>
 <ol>
@@ -1912,7 +1943,7 @@
 <li>Select the desired Unreal Material or Material Instance in Unreal's Content Browser and click <strong>Link Selected</strong>. Alternatively, use <strong>Browse to Link...</strong> to choose the asset in the picker.</li>
 <li>Inspect the linked name and the result in Unreal. This changes the association wherever that Blender Material is used; it leaves its Blender shader and existing face assignments intact.</li>
 </ol>
-<p>Use <strong>Unlink Unreal Material</strong> to remove the association while keeping the Blender Material and its assigned faces. Those faces will use the Default Material in Unreal. To check an existing link again, use the Refresh icon in Material Properties.</p>
+<p>Use <strong>Unlink Unreal Material</strong> to remove the association while keeping the Blender Material and its assigned faces. Those faces will use the Default Material in Unreal. Automatic import respects this explicit choice. To check an existing link again, use the Refresh icon in Material Properties.</p>
 <p><a id="material-assignment-troubleshooting"></a></p>
 <h2 id="when-the-material-does-not-look-right">When the material does not look right<a class="headerlink" href="#when-the-material-does-not-look-right" title="Permanent link">&para;</a></h2>
 <table>
@@ -1933,7 +1964,7 @@
 </tr>
 <tr>
 <td>Default Material appears in Unreal</td>
-<td>Link an existing Blender Material or assign a valid Unreal Material to the affected faces. Unassigned or unlinked faces use the configured Default Material.</td>
+<td>Check Import Blender Materials and any conversion warnings. Link an existing Blender Material or assign a valid Unreal Material if automatic conversion is disabled or unavailable. Unassigned faces use the configured Default Material.</td>
 </tr>
 <tr>
 <td>Material missing</td>

@@ -1949,14 +1949,13 @@
 <h1 id="blender-settings-in-emberu">Blender Settings in Emberu<a class="headerlink" href="#blender-settings-in-emberu" title="Permanent link">&para;</a></h1>
 <p>Because Emberu embeds real Blender inside Unreal Engine, it uses Blender's own Preferences, Add-ons, Extensions, keymaps, and themes. These editor settings live separately from the Blender Source stored inside each Unreal Static Mesh.</p>
 <h2 id="blender-runtime">Blender Runtime<a class="headerlink" href="#blender-runtime" title="Permanent link">&para;</a></h2>
-<p>If your Emberu package includes Blender, you can use that installation without a separate setup step. Otherwise, install a compatible Blender Runtime for Emberu:</p>
-<ol>
-<li>Open Emberu. If no compatible Blender installation is available, click <strong>Download &amp; Install</strong> to download and install it in one operation. Each Blender release has its own default installation folder. Emberu installations that require the same release share it automatically, even across Unreal Engine versions. Different releases do not replace each other.</li>
-<li>The progress bar shows downloading and installing; Emberu reports success or failure. Open the arrow beside <strong>Download &amp; Install</strong> for <strong>Copy Download Link</strong>, <strong>Download ZIP Only</strong> (opens your browser), and <strong>Install from ZIP...</strong> (select a previously downloaded ZIP).</li>
-<li>Manage the installation under <strong>More &gt; Emberu Preferences... &gt; Blender &gt; Blender Installation</strong>. <strong>Installation folder</strong> is where Blender is installed or will be installed; the displayed default folder is not proof that Blender is present. Use <strong>Browse...</strong> to select an existing compatible installation, or <strong>Reset to Automatic</strong> to return to the default folder.</li>
-</ol>
-<p>An ordinary standalone Blender installation is not a substitute for a compatible Emberu Runtime. Changing the selected Runtime location takes effect the next time Blender starts; it does not move your files or change your Blender settings folder.</p>
-<p>By default, opening Emberu's Welcome Screen does not start Blender. To change this, enable <strong>Start Blender when opening Emberu</strong> in Emberu Preferences.</p>
+<p>Emberu downloads a separate, compatible Blender Runtime. <strong>Standard Blender is not a substitute.</strong></p>
+<p><img alt="Download &amp; Install on the Welcome Screen" src="../images/reference/quick-start-103-setup.png" /></p>
+<p><a class="md-button md-button--primary" href="../quick-start/#1-open-emberu-and-install-blender">Install Blender &amp; troubleshoot →</a></p>
+<p>Emberu 1.0.3 recommends Blender 5.2.5. Compatible older Emberu versions such as 5.2.4 can still be used for supported workflows.</p>
+<p><a id="if-automatic-download-fails-or-you-already-have-the-zip"></a></p>
+<p>For failed setup, using an existing installation, or installing from a ZIP, follow <a href="../quick-start/#troubleshooting-installation">Quick Start: Troubleshooting</a>.</p>
+<p>To change an installation, open <strong>More &gt; Emberu Preferences... &gt; Blender &gt; Blender Installation</strong>. Select <strong>Browse...</strong> or <strong>Reset to Automatic</strong>. The change takes effect the next time Blender starts.</p>
 <p><a id="first-launch"></a></p>
 <h2 id="first-launch-and-choosing-a-settings-location">First launch and choosing a settings location<a class="headerlink" href="#first-launch-and-choosing-a-settings-location" title="Permanent link">&para;</a></h2>
 <p>On first launch, Emberu starts Blender with <strong>fresh, separate settings by default</strong>. There is no forced startup import wizard, and nothing is copied automatically from an existing Blender installation. If Emberu detects earlier Blender settings on your machine, it shows a non-blocking reminder so you can import them later if you want.</p>
@@ -1966,6 +1965,7 @@
 <li><strong>Blender:</strong> Where Blender stores settings and Add-ons, optional settings import, and current-session details.</li>
 </ul>
 <p>The General page is where you choose defaults for new meshes and how Emberu handles material assignments when you Apply. The <strong>Blender</strong> tab manages your settings location.</p>
+<p>Under <strong>General &gt; Materials</strong>, <strong>Import Blender Materials</strong> (enabled by default) creates native Unreal materials and textures for supported used Blender materials without an explicit Unreal binding on Apply. Disable it to use manual Unreal material links and the configured <strong>Default Material</strong> instead. See <a href="../assigning-unreal-materials/#import-blender-materials">Import Blender materials</a>.</p>
 <p>Under <strong>General &gt; New Static Mesh Defaults</strong>, choose a <strong>Starting Mesh</strong> (Cube, UV Sphere, or Quad / Plane). New meshes preserve Blender-authored normals by default. Enable <strong>Recompute Normals</strong> to have Unreal recompute normals for future new meshes instead. <strong>Reset to Defaults</strong> restores the default new-mesh settings, including Recompute Normals off. Existing meshes keep their own settings; change those in Unreal's Static Mesh Editor.</p>
 <p><img alt="The three Blender settings location options in Emberu Preferences" src="../images/reference/preferences-blender-location.png" /></p>
 <p><em>Choose separate Emberu settings, your existing Blender settings, or settings specific to this Unreal project. The image shows the settings options; the resolved folder path below them depends on your installation.</em></p>

@@ -490,6 +490,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="1. Open Emberu and install Blender">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#install-blender" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install Blender
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1897,6 +1914,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="1. Open Emberu and install Blender">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#install-blender" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install Blender
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2033,11 +2067,43 @@
 <a id="1-open-a-mesh"></a>
 <a id="2-open-emberu"></a></p>
 <h2 id="1-open-emberu-and-install-blender">1. Open Emberu and install Blender<a class="headerlink" href="#1-open-emberu-and-install-blender" title="Permanent link">&para;</a></h2>
-<p>With Emberu enabled and a level open, open <strong>Tools</strong> in the Unreal Editor main menu and click <strong>Emberu</strong> (under the <strong>Nate's Tools</strong> section). This opens the Emberu Welcome Screen.</p>
-<p><img alt="Emberu entry in the Unreal Editor Tools menu" src="../images/reference/quick-start-tools-menu.png" /></p>
-<p>If Blender is not installed, click <strong>Download &amp; Install</strong> on the Welcome Screen. Emberu downloads and installs the compatible Blender version in one operation. Once installation is complete, the creation actions become available. The progress bar shows downloading and installing, and Emberu reports the result. For offline setup or if the download fails, open the arrow beside <strong>Download &amp; Install</strong>. Choose <strong>Download ZIP Only</strong> to download in your browser (or <strong>Copy Download Link</strong>), then choose <strong>Install from ZIP...</strong> to install the downloaded file. If a compatible installation is already available, skip this setup.</p>
-<p><img alt="Blender Setup on the Welcome Screen before the runtime is installed" src="../images/reference/quick-start-runtime-setup.png" /></p>
-<p><img alt="Download progress while Emberu downloads the compatible Blender Runtime" src="../images/reference/quick-start-runtime-download.png" /></p>
+<p>Install the Emberu plugin for your Unreal Engine version (5.6–5.9, Windows x64). Enable it and restart Unreal Editor if prompted.</p>
+<p>Choose <strong>Tools &gt; Emberu</strong> under Nate's Tools.</p>
+<p><img alt="Emberu entry in Unreal's Tools menu" src="../images/reference/quick-start-103-tools.png" /></p>
+<h3 id="install-blender">Install Blender<a class="headerlink" href="#install-blender" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Click <strong>Download &amp; Install</strong>. Emberu downloads its compatible Blender Runtime automatically.</li>
+</ol>
+<p><img alt="Blender Setup on the Welcome Screen" src="../images/reference/quick-start-103-setup.png" /></p>
+<ol>
+<li>Wait for setup to finish. When Blender is ready, you can create your first mesh.</li>
+</ol>
+<p><img alt="Blender 5.2.5 is ready" src="../images/reference/quick-start-103-ready.png" /></p>
+<p><a id="troubleshooting-installation"></a></p>
+<details class="warning">
+<summary>Installation failed?</summary>
+<p>Follow <strong>Manual setup</strong> on the Welcome Screen.</p>
+<p><img alt="Manual setup after an installation error" src="../images/reference/quick-start-103-manual-setup.png" /></p>
+<ol>
+<li><strong>Download Blender:</strong> click <strong>Download ZIP</strong> (skip if you already have it).</li>
+<li><strong>Extract the ZIP:</strong> use a new, empty folder.</li>
+<li><strong>Choose Folder...:</strong> select the folder that directly contains <code>blender.exe</code> (often <code>Win64</code>).</li>
+</ol>
+<p><img alt="Select the extracted Blender folder" src="../images/reference/quick-start-103-folder-picker.png" /></p>
+<p>Emberu may also install Blender for the current project if the shared location is unavailable.</p>
+</details>
+<details class="tip">
+<summary>Already have Emberu's Blender?</summary>
+<p>Open the arrow next to <strong>Download &amp; Install</strong>, select <strong>Use Existing Blender...</strong>, and choose the folder containing <code>blender.exe</code>.</p>
+<p>A compatible older Emberu Blender can still be used. Standard Blender is not supported as the Emberu Runtime.</p>
+</details>
+<details class="tip">
+<summary>Already downloaded the ZIP?</summary>
+<p>Choose <strong>Install from ZIP...</strong> from the same arrow, then select the ZIP itself. No manual extraction is needed for this option.</p>
+<p><img alt="Install from ZIP in the setup menu" src="../images/reference/quick-start-103-install-zip.png" /></p>
+<p>Keep any existing working Blender installation. Do not overwrite unrelated folders.</p>
+</details>
+<p><a href="../blender-profiles/#blender-runtime">Blender Settings</a> explains the Runtime, updates, and preferences.</p>
 <p><a id="1-create-your-first-blender-static-mesh"></a>
 <a id="create-or-convert"></a>
 <a id="3-choose-how-to-start"></a>
@@ -2095,7 +2161,7 @@
 <a id="8-close-and-reopen"></a></p>
 <h2 id="9-save-and-find-your-asset">9. Save and find your asset<a class="headerlink" href="#9-save-and-find-your-asset" title="Permanent link">&para;</a></h2>
 <p>Click <strong>Save</strong> in Emberu's toolbar. With the default Apply on Save behavior, this updates the native Unreal Static Mesh and saves its editable Blender Source. Wait for Save to finish successfully.</p>
-<p>Turn off Live Preview to inspect the committed result. Click the browse icon beside the asset name (<strong>Find in Content Browser</strong>) to locate your updated Static Mesh.</p>
+<p>Turn off Live Preview to inspect the committed result. Click <strong>Find in Content Browser</strong> to locate your updated Static Mesh, or <strong>Find in Level Editor</strong> to select and focus a placed instance of the mesh in your level.</p>
 <p><img alt="Saved wall with Live Preview disabled and the updated Blender Static Mesh selected in the Content Browser" src="../images/reference/quick-start-wall-saved.png" /></p>
 <p>You can double-click the asset whenever you want to edit the wall or reshape the doorway again. If Save reports an error, keep the document open and see <a href="../save-apply-recovery/">Save, Apply and Recovery</a>.</p>
 <p><a id="if-something-goes-wrong"></a></p>

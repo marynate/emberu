@@ -936,6 +936,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#sharing-assets-and-packaging-games" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sharing assets and packaging games
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#quick-troubleshooting" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1875,6 +1886,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#sharing-assets-and-packaging-games" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sharing assets and packaging games
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#quick-troubleshooting" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1965,14 +1987,15 @@
 <h2 id="saving-your-blender-source-without-apply">Saving your Blender Source without Apply<a class="headerlink" href="#saving-your-blender-source-without-apply" title="Permanent link">&para;</a></h2>
 <p>When <strong>Apply on Save</strong> is turned off, <strong>Save</strong> stores your current Blender document—along with valid Material and Socket Preview Mesh references—inside the Unreal asset and saves the package to disk. The Unreal render mesh, Collision, and other native output remain exactly as they were at your last successful Apply.</p>
 <p>This is handy whenever you want to checkpoint work in progress without changing what teammates or levels currently see.</p>
-<p>If an <strong>Apply</strong> fails, Emberu preserves your Blender working edits and the previous Unreal mesh (or clearly tells you if recovery couldn't be verified). Fix the reported issue before trying again, and avoid clicking <strong>Apply</strong> repeatedly if the editor warns that recovery is blocked.</p>
+<p>If an <strong>Apply</strong> fails, read the reported issue before trying again. If Blender is still running, keep your working document open and follow the recovery guidance. If Blender has closed unexpectedly, follow the restart guidance below; unsaved Blender edits may be lost. Avoid clicking <strong>Apply</strong> repeatedly if the editor warns that recovery is blocked.</p>
+<p>When Apply creates Unreal Materials and Textures, Save also needs to persist those dependencies. If a dependency cannot be saved, check the affected asset in the status details and resolve the reported issue (for example, a read-only asset or a failed checkout). If Apply succeeded but Save did not, save the imported Textures first, Materials second, and Static Mesh last in the Content Browser. No new Apply is needed. Some generated assets may already exist; do not delete them blindly or import the same source again. Existing valid material links are reused on subsequent Apply. See <a href="../assigning-unreal-materials/#import-blender-materials">Import Blender materials</a>.</p>
 <p><a id="reload-discard-and-unsaved-work"></a></p>
 <h2 id="reloading-discarding-and-handling-interruptions">Reloading, discarding, and handling interruptions<a class="headerlink" href="#reloading-discarding-and-handling-interruptions" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Reload / Revert:</strong> Reopens a saved Blender Source in the editor. If you have unsaved edits, read the confirmation prompt carefully and save or export a copy first if you want to keep them. Reload returns you to a saved source—it does not apply those edits to Unreal.</li>
 <li><strong>Discard / Close without saving:</strong> Intentionally drops your unsaved Blender session edits without erasing the last saved Blender Source or undoing a previous successful Apply. If Emberu refuses a close or reload, leave the session open and follow the message shown.</li>
 <li><strong>Unreal Reload or Reimport while Blender is open:</strong> If the underlying Unreal asset is reloaded or reimported externally, your open Blender session may no longer match the current asset revision. Emberu blocks stale Save and Apply actions rather than overwriting the reloaded asset. Export a separate <code>.blend</code> copy if you need your unsaved edits, then reopen the current source.</li>
-<li><strong>Unexpected Blender crash or closed process:</strong> Reopen the saved Blender Source from the Unreal asset when available. Edits that were never saved cannot be guaranteed recovered, so save regularly and keep backups of critical assets.</li>
+<li><strong>Unexpected Blender crash or closed process:</strong> Emberu pauses for your decision. Choose <strong>Restart &amp; Reopen Mesh</strong> to reopen the linked mesh when available, or <strong>Start Fresh</strong> to start a new workspace without reopening it. Edits that were never saved may be lost, so save regularly and keep backups of critical assets.</li>
 </ul>
 <p>Emberu will never silently reconstruct an asset from partial fields when an exact saved Original snapshot is missing. The <strong>Link Without Restore</strong> workflow can let you edit a separately verified source (with a warning before its first Unreal overwrite), while full <strong>Restore Original</strong> is not included in Emberu 1.0.</p>
 <p><a id="export-and-remove-are-different-operations"></a></p>
@@ -1980,8 +2003,33 @@
 <p>These two commands serve very different purposes:</p>
 <ul>
 <li><strong>Export .blend Copy</strong> writes a copy of the <strong>last stored</strong> <code>.blend</code> file to a folder you pick. It does not apply edits or save the Unreal asset. If you have unsaved changes in Blender, Emberu warns that they won't be included—either save your Blender Source first, or use <strong>Emberu &gt; Export .blend Copy...</strong> inside Blender to export your live working state. When overwriting an existing file from Blender, select it in the browser and confirm <strong>Replace</strong> (or click <strong>Cancel</strong> to leave it untouched). A failed export will not silently destroy an existing file. Note that linked external Blender libraries and external textures are not bundled into the exported <code>.blend</code>.</li>
-<li><strong>Detach from Blender</strong> permanently removes the embedded Blender Source from an eligible saved Static Mesh so you can leave Emberu behind on that asset. Close all active Blender documents, choose whether to export the stored <code>.blend</code>, and carefully confirm the irreversible removal. Your current Unreal Static Mesh is kept. If you cancel, if the export fails, or if the asset changes during confirmation, removal will not proceed. If final package saving or validation fails, follow the editor's recovery instructions using your preserved source or backup. Always test a detached Static Mesh in a separate Unreal Engine 5.6 project without Emberu before distributing it.</li>
+<li><strong>Detach from Blender</strong> permanently removes the embedded Blender Source from an eligible saved Static Mesh so you can leave Emberu behind on that asset. Close all active Blender documents, choose whether to export the stored <code>.blend</code>, and carefully confirm the irreversible removal. Your current Unreal Static Mesh is kept. If you cancel, if the export fails, or if the asset changes during confirmation, removal will not proceed. If final package saving or validation fails, follow the editor's recovery instructions using your preserved source or backup. Work on a backed-up copy of your asset and verify the detached result in a separate receiving project without Emberu before distributing it.</li>
 </ul>
+<h2 id="sharing-assets-and-packaging-games">Sharing assets and packaging games<a class="headerlink" href="#sharing-assets-and-packaging-games" title="Permanent link">&para;</a></h2>
+<p>Choose the workflow based on what the recipient needs:</p>
+<table>
+<thead>
+<tr>
+<th>Recipient</th>
+<th>Recommended workflow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A teammate who will continue modeling in Emberu</td>
+<td>Keep the Blender Static Mesh linked. Save the Blender Source and Apply the intended mesh result. Transfer the asset and its Unreal dependencies; the teammate needs Emberu, the compatible Runtime, and any external Blender dependencies used by the source.</td>
+</tr>
+<tr>
+<td>An Unreal Editor project without Emberu</td>
+<td>Back up the linked asset, Apply and Save the intended result with Live Preview off, export the Blender Source if needed, then use <strong>Detach from Blender</strong> on the saved copy. Transfer the ordinary Static Mesh and all its required Unreal assets, and verify it opens correctly in the receiving project.</td>
+</tr>
+<tr>
+<td>A packaged game</td>
+<td>Keep Emberu in the authoring editor, Apply and Save the intended native assets, and cook/package the project normally. The game does not need Emberu or Blender to render the applied mesh and its native materials. Detaching solely for game packaging is not necessary.</td>
+</tr>
+</tbody>
+</table>
+<p>Detach removes the editable Blender Source from that asset, not its current Unreal mesh output. It is not a project-wide conversion or a way to bundle all dependencies. Keep the original linked version if you want to make further Blender edits. When moving assets, include generated Materials and Textures, referenced Material Instances, Socket Preview Meshes and any separate Complex Collision Mesh. Check for dependencies on other plugins. See <a href="../supported-assets/#asset-references-and-leaving-emberu">Supported Assets</a>.</p>
 <h2 id="quick-troubleshooting">Quick troubleshooting<a class="headerlink" href="#quick-troubleshooting" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2001,7 +2049,7 @@
 </tr>
 <tr>
 <td><strong>Apply Failed</strong></td>
-<td>Read the specific error message. Your Blender edits are still open—fix the unsupported object or data and try again.</td>
+<td>Read the specific error message. If Blender remains open, preserve your working edits and fix the reported issue before retrying. If Blender has closed, use the recovery controls in Emberu.</td>
 </tr>
 <tr>
 <td><strong>Restore Unavailable</strong></td>

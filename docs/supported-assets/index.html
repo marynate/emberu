@@ -2134,7 +2134,7 @@
 <p>You can bring in a <code>.blend</code> file that contains Geometry Nodes and keep its graph editable, within the supported geometry and dependency boundaries below. Because third-party graphs vary widely, always inspect the evaluated mesh before clicking <strong>Apply</strong>:</p>
 <ul>
 <li>Make sure the intended generator object is visible in the Outliner and keep its required Collections and helper objects intact.</li>
-<li>Bind Blender Materials to Unreal Materials or Material Instances using <strong>Browse to Assign...</strong>. Blender shaders are not translated into Unreal shaders; unlinked faces fall back to the <strong>Default Material</strong>.</li>
+<li>Bind Blender Materials to Unreal Materials or Material Instances using <strong>Browse to Assign...</strong>, or use <strong>Import Blender Materials</strong> to convert supported used materials without an explicit Unreal binding on Apply. Unsupported or unassigned materials may fall back to the <strong>Default Material</strong>. See <a href="../assigning-unreal-materials/#import-blender-materials">Assigning Unreal Materials</a>.</li>
 <li>If faces look missing or black under one-sided Unreal Materials, check surface normals and face orientation in Blender.</li>
 <li>External add-ons, linked <code>.blend</code> libraries, and custom nodes may require extra setup and are not guaranteed to work.</li>
 </ul>
@@ -2166,8 +2166,8 @@
 </tr>
 <tr>
 <td><strong>Materials &amp; face assignments</strong></td>
-<td>Assign Unreal Materials or Material Instances to the whole mesh or selected faces via <strong>Browse to Assign...</strong>, or link an existing Blender Material with <strong>Link Selected</strong> / <strong>Browse to Link...</strong>. Blender-only Materials remain valid source data.</td>
-<td>Unreal Materials/Material Instances remain the game assets; Blender shader graphs are not converted into Unreal shaders. Unassigned faces and unlinked Blender Materials use your chosen Static Mesh <strong>Default Material</strong> (initially Unreal's <code>WorldGrid</code> surface) with a warning.</td>
+<td>Assign or link Unreal Materials and Material Instances, or import supported used Blender materials without an explicit Unreal binding on Apply. Blender-only materials remain valid source data.</td>
+<td>Generated Materials and Textures are native Unreal assets. Existing links, explicit Default/Unlink choices and Unreal material edits are preserved. General Blender shader graph parity is not guaranteed; unassigned faces, missing references and materials that cannot be imported use the configured Default Material as appropriate.</td>
 </tr>
 <tr>
 <td><strong>UVs &amp; vertex colors</strong></td>
@@ -2306,7 +2306,7 @@
 <h2 id="asset-references-and-leaving-emberu">Asset references and leaving Emberu<a class="headerlink" href="#asset-references-and-leaving-emberu" title="Permanent link">&para;</a></h2>
 <p>Emberu automatically tracks two Unreal asset-reference types: <strong>Material/Material Instance bindings</strong> and <strong>Socket Preview Mesh references</strong>. Their paths follow Unreal's normal reference fix-up when it succeeds. Because these are references rather than embedded copies, keep referenced Materials, Preview Meshes, and any separate Complex Collision Mesh in the Unreal project when moving or sharing assets.</p>
 <p><strong>Export .blend Copy</strong> and <strong>Detach from Blender</strong> are designed for the supported, saved, project-owned single-file Static Mesh workflow. They are not a project-wide purge, and exporting a <code>.blend</code> copy does <strong>not</strong> bundle linked Blender libraries, external textures, or external dependencies.</p>
-<p><strong>Plugin-free handoff boundary:</strong> Once you safely remove the embedded Blender Source from a supported Static Mesh via <strong>Detach from Blender</strong>, that Static Mesh can be opened in Unreal Engine 5.6 without Emberu installed—provided its referenced Materials, Socket Preview Meshes, separate Complex Collision Mesh, and other Unreal dependencies exist in the receiving project. Assets owned by other plugins, cooked packages, virtualized/multi-file packages, and other unsupported dependency graphs are not automatically converted, copied, or guaranteed portable. Always verify eligibility before detaching, and do not treat a <code>.blend</code> export as a self-contained bundle of external files.</p>
+<p><strong>Plugin-free handoff boundary:</strong> The applied native mesh and its Unreal materials can be used by a packaged game without Emberu or Blender. For an editor project without Emberu, explicitly <strong>Detach from Blender</strong> on a backed-up, saved copy before handoff. The detached-native workflow has been verified in Unreal Engine 5.6, including native edit/save, cooking and packaged game execution. The receiving project still needs referenced Materials and Textures, Socket Preview Meshes, separate Complex Collision Mesh and other Unreal dependencies. Do not assume the editable Blender Source will remain available if you simply disable Emberu on a linked asset. Assets owned by other plugins, cooked packages, virtualized/multi-file packages, and other unsupported dependency graphs are not automatically converted, copied, or guaranteed portable. Always verify eligibility before detaching, and do not treat a <code>.blend</code> export as a self-contained bundle of external files.</p>
 <p><a id="not-supported-or-not-promised-in-10"></a></p>
 <h2 id="outside-the-scope-of-emberu-10">Outside the scope of Emberu 1.0<a class="headerlink" href="#outside-the-scope-of-emberu-10" title="Permanent link">&para;</a></h2>
 <ul>
