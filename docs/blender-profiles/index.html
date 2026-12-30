@@ -928,6 +928,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Blender Runtime">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#managing-and-switching-installations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Managing and switching installations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1861,6 +1878,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Blender Runtime">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#managing-and-switching-installations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Managing and switching installations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1949,13 +1983,22 @@
 <h1 id="blender-settings-in-emberu">Blender Settings in Emberu<a class="headerlink" href="#blender-settings-in-emberu" title="Permanent link">&para;</a></h1>
 <p>Because Emberu embeds real Blender inside Unreal Engine, it uses Blender's own Preferences, Add-ons, Extensions, keymaps, and themes. These editor settings live separately from the Blender Source stored inside each Unreal Static Mesh.</p>
 <h2 id="blender-runtime">Blender Runtime<a class="headerlink" href="#blender-runtime" title="Permanent link">&para;</a></h2>
-<p>Emberu downloads a separate, compatible Blender Runtime. <strong>Standard Blender is not a substitute.</strong></p>
-<p><img alt="Download &amp; Install on the Welcome Screen" src="../images/reference/quick-start-103-setup.png" /></p>
+<p>Emberu uses <strong>Emberu Blender</strong>, a build that includes the Emberu API. Standard Blender without the Emberu API is not supported.</p>
+<p><img alt="Install Emberu Blender on the Welcome Screen" src="../images/reference/quick-start-105-setup.png" /></p>
 <p><a class="md-button md-button--primary" href="../quick-start/#1-open-emberu-and-install-blender">Install Blender &amp; troubleshoot →</a></p>
-<p>Emberu 1.0.x recommends Blender 5.2.5. Compatible older Emberu versions such as 5.2.4 can still be used for supported workflows.</p>
+<p>Emberu checks for official Emberu Blender updates, while keeping existing installations available. Custom builds that include the Emberu API can also be selected; API incompatibilities may limit features and are reported separately from build origin.</p>
 <p><a id="if-automatic-download-fails-or-you-already-have-the-zip"></a></p>
-<p>For failed setup, using an existing installation, or installing from a ZIP, follow <a href="../quick-start/#troubleshooting-installation">Quick Start: Troubleshooting</a>.</p>
-<p>To change an installation, open <strong>More &gt; Emberu Preferences... &gt; Blender &gt; Blender Installation</strong>. Select <strong>Browse...</strong> or <strong>Reset to Automatic</strong>. The change takes effect the next time Blender starts.</p>
+<h3 id="managing-and-switching-installations">Managing and switching installations<a class="headerlink" href="#managing-and-switching-installations" title="Permanent link">&para;</a></h3>
+<p>Open <strong>Preferences</strong> from the Welcome Screen (or <strong>More &gt; Emberu Preferences... &gt; Blender</strong>) to manage all known Emberu Blender installations:</p>
+<p><img alt="Emberu Blender known installations and Switch controls in Preferences" src="../images/reference/preferences-105-blender-installations.png" /></p>
+<ul>
+<li><strong>Switch between versions:</strong> Click <strong>Switch</strong> on an installed build to change Blender without restarting Unreal Editor. If a document is open, choose <strong>Close and Switch</strong> or <strong>Cancel</strong>. If closing or switching fails, the previous selection remains unchanged.</li>
+<li><strong>Inspect details:</strong> Click the info (<strong>i</strong>) button on any row to inspect the full folder path, <strong>Emberu API</strong> version, and recovery actions without leaving Preferences.</li>
+<li><strong>Install or locate builds:</strong> Use <strong>Download &amp; Install</strong> (with explicit destination confirmation, supporting custom, USB, mapped network, and linked folders), <strong>Use Existing Blender...</strong>, <strong>Install from ZIP...</strong>, or <strong>Install Another Copy...</strong>.</li>
+<li><strong>Optional update notifications:</strong> When a newer release is available on the Welcome Screen, click <strong>Download &amp; Install</strong> (or <strong>Switch</strong>) to upgrade, or click <strong>Continue using 5.2.5 r1</strong> to stay on your current build and hide the prompt for that release.</li>
+</ul>
+<p><img alt="Optional update offer with Continue using option on the Welcome Screen" src="../images/reference/quick-start-105-offer.png" /></p>
+<p>The bottom-left footer of <strong>Emberu Preferences</strong> also shows the installed Emberu plugin version. For first-time installation and troubleshooting, see <a href="../quick-start/#troubleshooting-installation">Quick Start</a>.</p>
 <p><a id="first-launch"></a></p>
 <h2 id="first-launch-and-choosing-a-settings-location">First launch and choosing a settings location<a class="headerlink" href="#first-launch-and-choosing-a-settings-location" title="Permanent link">&para;</a></h2>
 <p>On first launch, Emberu starts Blender with <strong>fresh, separate settings by default</strong>. There is no forced startup import wizard, and nothing is copied automatically from an existing Blender installation. If Emberu detects earlier Blender settings on your machine, it shows a non-blocking reminder so you can import them later if you want.</p>
